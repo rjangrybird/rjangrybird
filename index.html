@@ -1,0 +1,710 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="RJ Angrybird Kannada - Student community sharing study materials, assignment guidance and important academic updates.">
+  <meta name="theme-color" content="#101b35">
+  <title>RJ Angrybird Kannada | Student Community</title>
+
+  <style>
+    :root {
+      --navy: #101b35;
+      --navy-light: #192947;
+      --gold: #e3bd70;
+      --gold-light: #f6dfaa;
+      --white: #ffffff;
+      --light: #f5f6fa;
+      --text: #263248;
+      --muted: #667085;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: var(--light);
+      color: var(--text);
+      line-height: 1.7;
+    }
+
+    a {
+      text-decoration: none;
+    }
+
+    .container {
+      width: min(1100px, 90%);
+      margin: auto;
+    }
+
+    header {
+      background: var(--navy);
+      color: white;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      border-bottom: 1px solid rgba(227,189,112,.3);
+    }
+
+    .navbar {
+      min-height: 75px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .logo {
+      font-size: 23px;
+      font-weight: 800;
+      color: var(--gold);
+      letter-spacing: 1px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+    }
+
+    .nav-links a {
+      color: white;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .nav-links a:hover {
+      color: var(--gold);
+    }
+
+    .menu-btn {
+      display: none;
+      background: none;
+      color: white;
+      border: 1px solid var(--gold);
+      padding: 7px 12px;
+      border-radius: 6px;
+      font-size: 20px;
+      cursor: pointer;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #101b35, #253a60);
+      color: white;
+      text-align: center;
+      padding: 105px 20px;
+    }
+
+    .hero-label {
+      color: var(--gold);
+      font-size: 13px;
+      letter-spacing: 3px;
+      font-weight: bold;
+    }
+
+    .hero h1 {
+      font-size: clamp(32px, 6vw, 55px);
+      margin: 15px 0;
+      line-height: 1.2;
+    }
+
+    .hero h1 span {
+      color: var(--gold);
+    }
+
+    .hero p {
+      max-width: 650px;
+      margin: 15px auto 28px;
+      color: #d8dfed;
+      font-size: 16px;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 12px 23px;
+      border-radius: 7px;
+      font-weight: bold;
+      font-size: 14px;
+      margin: 5px;
+      transition: .2s;
+    }
+
+    .btn-gold {
+      background: var(--gold);
+      color: var(--navy);
+    }
+
+    .btn-outline {
+      border: 1px solid var(--gold);
+      color: var(--gold);
+    }
+
+    .btn:hover {
+      transform: translateY(-3px);
+    }
+
+    section {
+      padding: 75px 0;
+      scroll-margin-top: 75px;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .section-title small {
+      color: #a17b37;
+      font-weight: bold;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    .section-title h2 {
+      color: var(--navy);
+      font-size: 31px;
+      margin: 7px 0;
+    }
+
+    .section-title p {
+      color: var(--muted);
+      max-width: 650px;
+      margin: auto;
+    }
+
+    .about-box {
+      background: white;
+      padding: 35px;
+      border-radius: 12px;
+      box-shadow: 0 5px 25px rgba(16,27,53,.06);
+      text-align: center;
+    }
+
+    .about-box p {
+      color: var(--muted);
+      margin: 12px 0;
+    }
+
+    .services {
+      background: white;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .card {
+      background: var(--light);
+      border: 1px solid #e8eaf0;
+      padding: 28px 22px;
+      border-radius: 12px;
+      transition: .2s;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      border-color: var(--gold);
+    }
+
+    .card .icon {
+      font-size: 34px;
+      margin-bottom: 12px;
+    }
+
+    .card h3 {
+      color: var(--navy);
+      font-size: 18px;
+      margin-bottom: 9px;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .rules-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    .rule {
+      display: flex;
+      gap: 13px;
+      background: white;
+      padding: 18px;
+      border-radius: 9px;
+      border-left: 3px solid var(--gold);
+    }
+
+    .rule .check {
+      color: #218653;
+      font-weight: bold;
+      font-size: 19px;
+    }
+
+    .rule p {
+      font-size: 14px;
+      color: var(--text);
+    }
+
+    .community {
+      background: white;
+    }
+
+    .community-card {
+      text-align: center;
+      background: var(--navy);
+      color: white;
+      padding: 35px 20px;
+      border-radius: 12px;
+    }
+
+    .community-card h3 {
+      color: var(--gold);
+      margin-bottom: 10px;
+      font-size: 21px;
+    }
+
+    .community-card p {
+      color: #d8dfed;
+      font-size: 14px;
+      margin-bottom: 18px;
+    }
+
+    .group-card {
+      background: var(--light);
+      padding: 25px 15px;
+      border-radius: 10px;
+      text-align: center;
+      border: 1px solid #e7eaf0;
+    }
+
+    .group-card h3 {
+      color: var(--navy);
+      margin-bottom: 12px;
+    }
+
+    .contact-box {
+      background: var(--navy);
+      color: white;
+      padding: 40px 20px;
+      border-radius: 13px;
+      text-align: center;
+    }
+
+    .contact-box h2 {
+      color: var(--gold);
+      margin-bottom: 12px;
+    }
+
+    .contact-box p {
+      color: #d8dfed;
+      margin: 8px 0;
+    }
+
+    footer {
+      background: #0b1428;
+      color: #c5cede;
+      padding: 25px 15px;
+      text-align: center;
+      font-size: 13px;
+    }
+
+    footer strong {
+      color: var(--gold);
+    }
+
+    @media(max-width: 850px) {
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 75px;
+        left: 0;
+        width: 100%;
+        background: var(--navy);
+        padding: 20px;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 16px;
+      }
+
+      .nav-links.active {
+        display: flex;
+      }
+
+      .menu-btn {
+        display: block;
+      }
+
+      .grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media(max-width: 580px) {
+      .grid,
+      .rules-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        padding: 75px 15px;
+      }
+
+      .hero p {
+        font-size: 14px;
+      }
+
+      section {
+        padding: 55px 0;
+      }
+
+      .about-box {
+        padding: 23px;
+      }
+
+      .section-title h2 {
+        font-size: 26px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <div class="container navbar">
+    <a href="#home" class="logo">RJ ANGRYBIRD</a>
+
+    <button class="menu-btn" onclick="toggleMenu()" aria-label="Toggle navigation">
+      ☰
+    </button>
+
+    <nav class="nav-links" id="navLinks">
+      <a href="#home" onclick="closeMenu()">Home</a>
+      <a href="#about" onclick="closeMenu()">About Us</a>
+      <a href="#services" onclick="closeMenu()">Our Services</a>
+      <a href="#rules" onclick="closeMenu()">Rules</a>
+      <a href="#youtube" onclick="closeMenu()">YouTube</a>
+      <a href="#community" onclick="closeMenu()">WhatsApp</a>
+      <a href="#groups" onclick="closeMenu()">Student Groups</a>
+      <a href="#contact" onclick="closeMenu()">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<!-- HOME -->
+<section class="hero" id="home">
+  <div class="container">
+    <div class="hero-label">WELCOME TO OUR COMMUNITY</div>
+
+    <h1>
+      RJ Angrybird<br>
+      <span>Kannada</span>
+    </h1>
+
+    <p>
+      A student community dedicated to sharing useful study materials,
+      educational resources and important academic information.
+    </p>
+
+    <a href="#community" class="btn btn-gold">Join Our Community</a>
+    <a href="#about" class="btn btn-outline">Know More</a>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container">
+    <div class="section-title">
+      <small>Who We Are</small>
+      <h2>About Us</h2>
+    </div>
+
+    <div class="about-box">
+      <p>
+        Welcome to RJ Angrybird Kannada, an independent student
+        community created to share useful educational resources
+        and information.
+      </p>
+
+      <p>
+        Our aim is to make learning resources more accessible
+        and provide a helpful online community for students.
+      </p>
+
+      <p>
+        We believe in learning, sharing knowledge and supporting
+        one another through responsible communication.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="container">
+    <div class="section-title">
+      <small>What We Provide</small>
+      <h2>Our Services</h2>
+      <p>Useful educational resources and information for students.</p>
+    </div>
+
+    <div class="grid">
+
+      <div class="card">
+        <div class="icon">📚</div>
+        <h3>Study Materials</h3>
+        <p>
+          Sharing useful study materials, learning resources
+          and educational information.
+        </p>
+      </div>
+
+      <div class="card">
+        <div class="icon">📝</div>
+        <h3>Assignment & Project Guidance</h3>
+        <p>
+          Providing guidance and useful information related
+          to assignments and academic projects.
+        </p>
+      </div>
+
+      <div class="card">
+        <div class="icon">🔔</div>
+        <h3>Important Updates</h3>
+        <p>
+          Sharing relevant academic notifications and
+          important information with students.
+        </p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- RULES -->
+<section id="rules">
+  <div class="container">
+    <div class="section-title">
+      <small>Community Guidelines</small>
+      <h2>Rules & Regulations</h2>
+      <p>
+        Every member is expected to follow these rules
+        to maintain a respectful learning environment.
+      </p>
+    </div>
+
+    <div class="rules-grid">
+
+      <div class="rule">
+        <span class="check">✓</span>
+        <p>Respect all students, members and administrators.</p>
+      </div>
+
+      <div class="rule">
+        <span class="check">✓</span>
+        <p>Avoid unnecessary messages, spam and repeated forwarding.</p>
+      </div>
+
+      <div class="rule">
+        <span class="check">✓</span>
+        <p>Do not use abusive language or engage in personal attacks.</p>
+      </div>
+
+      <div class="rule">
+        <span class="check">✓</span>
+        <p>Do not share misleading or unverified information.</p>
+      </div>
+
+      <div class="rule">
+        <span class="check">✓</span>
+        <p>Keep discussions relevant and respectful.</p>
+      </div>
+
+      <div class="rule">
+        <span class="check">✓</span>
+        <p>Advertisements and unrelated business promotions require administrator permission.</p>
+      </div>
+
+      <div class="rule">
+        <span class="check">✓</span>
+        <p>Respect the privacy and personal information of other members.</p>
+      </div>
+
+      <div class="rule">
+        <span class="check">✓</span>
+        <p>Do not misuse or redistribute copyrighted study materials without permission.</p>
+      </div>
+
+      <div class="rule">
+        <span class="check">✓</span>
+        <p>Follow the instructions given by community administrators.</p>
+      </div>
+
+      <div class="rule">
+        <span class="check">✓</span>
+        <p>Repeated violations of community rules may result in removal from the group.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- YOUTUBE -->
+<section class="services" id="youtube">
+  <div class="container">
+    <div class="section-title">
+      <small>Watch & Learn</small>
+      <h2>Our YouTube Channel</h2>
+    </div>
+
+    <div class="community-card">
+      <div style="font-size:42px;margin-bottom:12px;">▶️</div>
+      <h3>RJ Angrybird Kannada</h3>
+      <p>
+        Visit our YouTube channel for educational
+        content and useful information.
+      </p>
+
+      <a
+        href="https://www.youtube.com/results?search_query=rj+angrybird+Kannada"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="btn btn-gold">
+        Find Our Channel
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- WHATSAPP COMMUNITY -->
+<section id="community">
+  <div class="container">
+    <div class="section-title">
+      <small>Stay Connected</small>
+      <h2>WhatsApp Channel</h2>
+      <p>Follow our channel for shared educational information and updates.</p>
+    </div>
+
+    <div class="community-card">
+      <div style="font-size:42px;margin-bottom:12px;">💬</div>
+      <h3>RJ Angrybird WhatsApp Channel</h3>
+      <p>
+        Join our WhatsApp channel and stay connected
+        with our student community.
+      </p>
+
+      <a
+        href="https://whatsapp.com/channel/0029Vb70iCqBvvsguAzzRJ3I"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="btn btn-gold">
+        Follow WhatsApp Channel
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- STUDENT GROUPS -->
+<section class="services" id="groups">
+  <div class="container">
+    <div class="section-title">
+      <small>Connect With Students</small>
+      <h2>Student Groups</h2>
+      <p>Select your relevant student group to connect with other members.</p>
+    </div>
+
+    <div class="grid">
+
+      <div class="group-card">
+        <div class="icon">🎓</div>
+        <h3>M.Com Students</h3>
+        <a
+          href="https://chat.whatsapp.com/LW4DVZcYLfTBvo6CPSrRBf?s=cl&p=a&iam=2"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn-gold">
+          Join Group
+        </a>
+      </div>
+
+      <div class="group-card">
+        <div class="icon">📖</div>
+        <h3>MBA Students</h3>
+        <a
+          href="https://chat.whatsapp.com/JTgqozWjOim2G4znvT3iZ4?s=cl&p=a&iam=2"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn-gold">
+          Join Group
+        </a>
+      </div>
+
+      <div class="group-card">
+        <div class="icon">📚</div>
+        <h3>General UG Students</h3>
+        <a
+          href="https://chat.whatsapp.com/J5zEcqOXhHVF3luuXOKNbL?s=cl&p=a&iam=2"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn-gold">
+          Join Group
+        </a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+    <div class="contact-box">
+      <h2>Contact Us</h2>
+      <p>For queries or information, you can contact us through text message.</p>
+
+      <p style="font-size:22px;font-weight:bold;color:white;margin-top:15px;">
+        9741763803
+      </p>
+
+      <p>Text messages only. Please do not call.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>
+    © <span id="year"></span>
+    <strong>RJ Angrybird Kannada</strong>.
+    All Rights Reserved.
+  </p>
+  <p style="margin-top:6px;">
+    An independent student community.
+  </p>
+</footer>
+
+<script>
+  function toggleMenu() {
+    document.getElementById("navLinks").classList.toggle("active");
+  }
+
+  function closeMenu() {
+    document.getElementById("navLinks").classList.remove("active");
+  }
+
+  document.getElementById("year").textContent =
+    new Date().getFullYear();
+</script>
+
+</body>
+</html>
